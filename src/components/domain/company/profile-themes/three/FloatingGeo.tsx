@@ -4,6 +4,7 @@ import { Suspense, useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Icosahedron, Torus, MeshDistortMaterial } from '@react-three/drei'
 import type { Mesh } from 'three'
+import '@/lib/three-clock-shim'
 
 function GeometryScene() {
   const groupRef = useRef<Mesh>(null!)

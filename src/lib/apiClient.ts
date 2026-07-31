@@ -1,7 +1,7 @@
 import axios from 'axios'
-
+//process.env.NEXT_PUBLIC_API_URL ||
 const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || '/api',
+  baseURL:  '/api',
   timeout: 15000,
   headers: { 'Content-Type': 'application/json' }
 })

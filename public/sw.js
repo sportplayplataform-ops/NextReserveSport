@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nextreserve-v1'
+const CACHE_NAME = 'nextreserve-v2'
 
 const STATIC_ASSETS = [
   '/',
@@ -25,17 +25,46 @@ self.addEventListener('activate', (event) => {
   )
 })
 
+const isScriptLike = (request) => {
+  const destination = request.destination
+  return (
+    destination === 'script' ||
+    destination === 'style' ||
+    destination === 'font' ||
+    request.url.includes('/_next/')
+  )
+}
+
 self.addEventListener('fetch', (event) => {
-  if (event.request.mode === 'navigate') {
+  const request = event.request
+
+  if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request).catch(() => caches.match('/'))
+      fetch(request).catch(() => caches.match('/'))
+    )
+    return
+  }
+
+  if (request.method !== 'GET') {
+    return
+  }
+
+  if (isScriptLike(request)) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          const copy = response.clone()
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+          return response
+        })
+        .catch(() => caches.match(request))
     )
     return
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).then((response) => {
+    caches.match(request).then((cached) => {
+      return cached || fetch(request).then((response) => {
         return caches.open(CACHE_NAME).then((cache) => {
           cache.put(event.request, response.clone())
           return response

@@ -25,20 +25,20 @@ export interface CreateReservationData {
 }
 
 export async function getReservations(companyId?: number): Promise<Reservation[]> {
-  const { data } = await apiClient.get('/api/reservations', { params: { companyId } })
+  const { data } = await apiClient.get('/reservations', { params: { companyId } })
   return data
 }
 
 export async function createReservation(data: CreateReservationData): Promise<Reservation> {
-  const { data: response } = await apiClient.post('/api/reservations', data)
+  const { data: response } = await apiClient.post('/reservations', data)
   return response
 }
 
 export async function cancelReservation(id: number): Promise<void> {
-  await apiClient.put(`/api/reservations/${id}/cancel`)
+  await apiClient.put(`/reservations/${id}/cancel`)
 }
 
 export async function getReservationHistory(): Promise<Reservation[]> {
-  const { data } = await apiClient.get('/api/reservations/history')
+  const { data } = await apiClient.get('/reservations/history')
   return data
 }

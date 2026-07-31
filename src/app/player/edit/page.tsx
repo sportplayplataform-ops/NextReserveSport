@@ -8,9 +8,7 @@ import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
 import { Button } from '@/components/ui/Button'
 import { useToast } from '@/components/ui/Toast'
-import { players } from '@/data/players'
-
-const mockPlayer = players[0]
+import { useAuth } from '@/lib/hooks/useAuth'
 
 const levelOptions = [
   { value: 'Principiante', label: 'Principiante' },
@@ -30,13 +28,14 @@ const sportOptions = [
 
 export default function PlayerEditPage() {
   const toast = useToast()
+  const { user } = useAuth()
   const [formData, setFormData] = useState({
-    name: mockPlayer.name,
-    email: mockPlayer.email,
-    phone: mockPlayer.phone,
-    city: mockPlayer.city,
-    level: mockPlayer.level,
-    favoriteSports: mockPlayer.favoriteSports.join(', '),
+    name: user?.name ?? '',
+    email: user?.email ?? '',
+    phone: '',
+    city: '',
+    level: '',
+    favoriteSports: '',
   })
 
   const handleChange = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {

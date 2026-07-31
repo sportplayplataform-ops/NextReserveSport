@@ -3,6 +3,7 @@
 import { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Float, Sphere, MeshDistortMaterial } from '@react-three/drei'
+import '@/lib/three-clock-shim'
 
 function Scene() {
   const particles = Array.from({ length: 80 }, (_, i) => {

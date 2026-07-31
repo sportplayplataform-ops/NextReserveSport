@@ -31,7 +31,13 @@ export default function RootLayout({
             __html: `
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
-                  navigator.serviceWorker.register('/sw.js')
+                  if (${process.env.NODE_ENV === 'production'}) {
+                    navigator.serviceWorker.register('/sw.js')
+                  } else {
+                    navigator.serviceWorker.getRegistrations().then((registrations) => {
+                      registrations.forEach((registration) => registration.unregister())
+                    })
+                  }
                 })
               }
             `,

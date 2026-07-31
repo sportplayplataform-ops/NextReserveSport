@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useCallback } from 'react'
 import { driver } from 'driver.js'
+import { HelpCircle } from 'lucide-react'
 import 'driver.js/dist/driver.css'
 
 const defaultSteps = [
@@ -66,62 +67,26 @@ interface OnboardingTourProps {
 }
 
 export function useOnboardingTour() {
-  const STORAGE_KEY = 'onboarding-completed'
-
-  const isTourCompleted = (): boolean => {
-    if (typeof window === 'undefined') return true
-    return localStorage.getItem(STORAGE_KEY) === 'true'
-  }
-
   const startTour = useCallback((steps?: Step[]) => {
     const tourSteps = steps || defaultSteps
     const tourDriver = driver({ showProgress: true, steps: tourSteps })
     tourDriver.drive()
   }, [])
 
-  const resetTour = useCallback(() => {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem(STORAGE_KEY)
-    }
-  }, [])
-
-  return { startTour, isTourCompleted: isTourCompleted(), resetTour }
+  return { startTour }
 }
 
 export default function OnboardingTour({ steps }: OnboardingTourProps) {
-  const [showButton, setShowButton] = useState(false)
-  const { startTour, isTourCompleted, resetTour } = useOnboardingTour()
-
-  useEffect(() => {
-    if (!isTourCompleted) {
-      const timer = setTimeout(() => {
-        startTour(steps)
-      }, 500)
-      return () => clearTimeout(timer)
-    }
-  }, [isTourCompleted, startTour, steps])
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const completed = localStorage.getItem('onboarding-completed')
-      setShowButton(completed === 'true')
-    }
-  }, [])
-
-  const handleRestart = () => {
-    resetTour()
-    startTour(steps)
-    setShowButton(false)
-  }
-
-  if (!showButton) return null
+  const { startTour } = useOnboardingTour()
 
   return (
     <button
-      onClick={handleRestart}
-      className="fixed bottom-6 right-6 z-50 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium shadow-lg transition-colors"
+      onClick={() => startTour(steps)}
+      aria-label="Ver guía del dashboard"
+      title="Guía rápida"
+      className="fixed top-20 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg transition-colors hover:bg-emerald-500 sm:right-6"
     >
-      Guía rápida
+      <HelpCircle className="h-6 w-6" />
     </button>
   )
 }

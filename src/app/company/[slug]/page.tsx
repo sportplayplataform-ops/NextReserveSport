@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { companies } from '@/data/companies'
-import { getThemeComponent } from '@/components/domain/company/profile-themes'
+import ThemePageWrapper from '@/components/domain/company/profile-themes/ThemePageWrapper'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -22,7 +22,5 @@ export default async function CompanyDetailPage({ params }: PageProps) {
   const company = companies.find((c) => c.slug === slug)
   if (!company) return notFound()
 
-  const ThemeComponent = getThemeComponent(company.theme)
-
-  return <ThemeComponent company={company} />
+  return <ThemePageWrapper company={company} paramsSlug={slug} />
 }

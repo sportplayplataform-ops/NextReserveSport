@@ -75,7 +75,7 @@ export default function ReservationPage() {
   if (confirmedReservation) {
     return (
       <AuthGuard>
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900">
+        <div>
           <div className="mx-auto max-w-lg px-4 py-20 text-center">
             <div className="mb-6 text-6xl">🎉</div>
             <h1 className="mb-2 text-2xl font-bold text-zinc-900 dark:text-white">¡Reserva Confirmada!</h1>
@@ -93,7 +93,7 @@ export default function ReservationPage() {
 
   return (
     <AuthGuard>
-      <div className="min-h-screen bg-zinc-50 py-8 dark:bg-zinc-900">
+      <div className="py-8">
         <div className="mx-auto max-w-6xl px-4">
           <PageHeader title="Nueva Reserva" subtitle={mockCompany.name} />
 

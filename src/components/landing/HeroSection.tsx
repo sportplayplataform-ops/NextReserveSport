@@ -27,13 +27,13 @@ export default function HeroSection() {
         </p>
         <div className="flex flex-col sm:flex-row gap-4 mb-12">
           <a
-            href="/search"
+            href="/search/companies"
             className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-lg transition-colors"
           >
             Buscar Canchas
           </a>
           <a
-            href="/register-club"
+            href="/register/company"
             className="inline-flex items-center justify-center px-8 py-4 rounded-xl border-2 border-white text-white font-semibold text-lg hover:bg-white/10 transition-colors"
           >
             Registra tu Club

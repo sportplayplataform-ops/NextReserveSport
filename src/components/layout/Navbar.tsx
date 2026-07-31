@@ -1,16 +1,17 @@
 'use client'
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import { cn } from '@/utils/helpers'
 import { useAuth } from '@/lib/hooks/useAuth'
-import { Menu, X, User, LogOut, Calendar, ChevronDown } from 'lucide-react'
+import { Menu, X, User, LogOut, Calendar, ChevronDown, LayoutDashboard } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Avatar } from '@/components/ui/Avatar'
+import { companies } from '@/data/companies'
 
 const navLinks = [
   { label: 'Inicio', href: '/' },
-  { label: 'Buscar Canchas', href: '/search' },
-  { label: 'Buscar Jugadores', href: '/players' },
+  { label: 'Buscar Canchas', href: '/search/companies' },
+  { label: 'Buscar Jugadores', href: '/search/players' },
   { label: 'About', href: '/about' },
 ]
 
@@ -19,6 +20,32 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
+
+  const profileHref = useMemo(() => {
+    if (!user) return '/login'
+    if (user.role === 'company_admin' && user.companyId) {
+      const company = companies.find((c) => c.id === user.companyId)
+      return company ? `/company/${company.slug}/dashboard` : '/player/profile'
+    }
+    if (user.role === 'super_admin') {
+      const firstCompany = companies[0]
+      return firstCompany ? `/company/${firstCompany.slug}/dashboard` : '/player/profile'
+    }
+    return '/player/profile'
+  }, [user])
+
+  const companyPageHref = useMemo(() => {
+    if (!user) return null
+    if (user.role === 'company_admin' && user.companyId) {
+      const company = companies.find((c) => c.id === user.companyId)
+      return company ? `/company/${company.slug}` : null
+    }
+    if (user.role === 'super_admin') {
+      const firstCompany = companies[0]
+      return firstCompany ? `/company/${firstCompany.slug}` : null
+    }
+    return null
+  }, [user])
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -47,6 +74,14 @@ const Navbar = () => {
               {link.label}
             </Link>
           ))}
+          {companyPageHref && (
+            <Link
+              href={companyPageHref}
+              className="text-sm font-medium text-emerald-700 transition-colors hover:text-emerald-600"
+            >
+              Mi Empresa
+            </Link>
+          )}
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
@@ -70,20 +105,16 @@ const Navbar = () => {
               {dropdownOpen && (
                 <div className="absolute right-0 mt-2 w-48 rounded-lg border border-zinc-200 bg-white py-1 shadow-lg">
                   <Link
-                    href="/profile"
+                    href={profileHref}
                     onClick={() => setDropdownOpen(false)}
                     className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-50"
                   >
-                    <User className="h-4 w-4" />
-                    Perfil
-                  </Link>
-                  <Link
-                    href="/reservations"
-                    onClick={() => setDropdownOpen(false)}
-                    className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-50"
-                  >
-                    <Calendar className="h-4 w-4" />
-                    Mis Reservas
+                    {user?.role === 'company_admin' || user?.role === 'super_admin' ? (
+                      <LayoutDashboard className="h-4 w-4" />
+                    ) : (
+                      <User className="h-4 w-4" />
+                    )}
+                    {user?.role === 'company_admin' || user?.role === 'super_admin' ? 'Panel' : 'Perfil'}
                   </Link>
                   <hr className="my-1 border-zinc-200" />
                   <button
@@ -104,7 +135,7 @@ const Navbar = () => {
               <Link href="/login">
                 <Button variant="ghost" size="sm">Iniciar Sesión</Button>
               </Link>
-              <Link href="/register">
+              <Link href="/register/player">
                 <Button variant="primary" size="sm">Registrarse</Button>
               </Link>
             </>
@@ -133,6 +164,15 @@ const Navbar = () => {
                 {link.label}
               </Link>
             ))}
+            {companyPageHref && (
+              <Link
+                href={companyPageHref}
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-md px-3 py-2 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-50"
+              >
+                Mi Empresa
+              </Link>
+            )}
           </div>
           <div className="border-t border-zinc-200 px-4 py-3">
             {isAuthenticated && user ? (
@@ -142,20 +182,16 @@ const Navbar = () => {
                   <span className="text-sm font-medium text-zinc-700">{user.name}</span>
                 </div>
                 <Link
-                  href="/profile"
+                  href={profileHref}
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-600 transition-colors hover:bg-zinc-50"
                 >
-                  <User className="h-4 w-4" />
-                  Perfil
-                </Link>
-                <Link
-                  href="/reservations"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-600 transition-colors hover:bg-zinc-50"
-                >
-                  <Calendar className="h-4 w-4" />
-                  Mis Reservas
+                  {user?.role === 'company_admin' || user?.role === 'super_admin' ? (
+                    <LayoutDashboard className="h-4 w-4" />
+                  ) : (
+                    <User className="h-4 w-4" />
+                  )}
+                  {user?.role === 'company_admin' || user?.role === 'super_admin' ? 'Panel' : 'Perfil'}
                 </Link>
                 <button
                   onClick={() => {
@@ -173,7 +209,7 @@ const Navbar = () => {
                 <Link href="/login" onClick={() => setMobileOpen(false)}>
                   <Button variant="ghost" size="sm" className="w-full">Iniciar Sesión</Button>
                 </Link>
-                <Link href="/register" onClick={() => setMobileOpen(false)}>
+                <Link href="/register/player" onClick={() => setMobileOpen(false)}>
                   <Button variant="primary" size="sm" className="w-full">Registrarse</Button>
                 </Link>
               </div>

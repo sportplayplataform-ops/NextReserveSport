@@ -1,9 +1,7 @@
 'use client'
-import { useState } from 'react'
 import { Calendar, DollarSign, Activity, Users, FileText, Download } from 'lucide-react'
 import { AuthGuard } from '@/components/layout/AuthGuard'
 import { PageHeader } from '@/components/layout/PageHeader'
-import { Sidebar } from '@/components/layout/Sidebar'
 import StatsCard from '@/components/domain/dashboard/StatsCard'
 import RevenueChart from '@/components/domain/dashboard/RevenueChart'
 import OccupancyBar from '@/components/domain/dashboard/OccupancyBar'
@@ -47,8 +45,6 @@ const statusColors: Record<string, string> = {
 }
 
 export default function CompanyDashboardPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-
   const handleExportPdf = async () => {
     const blob = await generateReservationPdf({
       company: 'Canchas La 33',
@@ -83,10 +79,7 @@ export default function CompanyDashboardPage() {
 
   return (
     <AuthGuard requiredRole="company_admin">
-      <div className="flex min-h-screen bg-zinc-50 dark:bg-zinc-900">
-        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <div className="flex-1">
-          <div className="p-6 lg:p-8">
+      <div className="p-6 lg:p-8">
             <PageHeader
               title="Dashboard"
               actions={
@@ -189,8 +182,6 @@ export default function CompanyDashboardPage() {
                 </div>
               </CardBody>
             </Card>
-          </div>
-        </div>
       </div>
       <OnboardingTour />
     </AuthGuard>

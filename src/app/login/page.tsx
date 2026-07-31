@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useAuth } from '@/lib/hooks/useAuth'
 import { loginSchema } from '@/utils/validation'
+import { companies } from '@/data/companies'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -39,12 +40,15 @@ export default function LoginPage() {
       const storedUser = localStorage.getItem('user')
       if (storedUser) {
         const user = JSON.parse(storedUser)
-        if (user.role === 'player') {
+        if (user.role === 'company_admin' && user.companyId) {
+          const company = companies.find((c) => c.id === user.companyId)
+          const slug = company?.slug ?? user.companyId
+          router.push(`/company/${slug}/dashboard`)
+        } else if (user.role === 'player') {
           router.push('/search/companies')
-        } else if (user.role === 'company_admin') {
-          router.push(`/company/${user.companyId}/dashboard`)
         } else if (user.role === 'super_admin') {
-          router.push('/company/1/dashboard')
+          const firstCompany = companies[0]
+          router.push(firstCompany ? `/company/${firstCompany.slug}/dashboard` : '/search/companies')
         } else {
           router.push('/search/companies')
         }

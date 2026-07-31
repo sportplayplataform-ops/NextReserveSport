@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/utils/helpers'
-import { LayoutDashboard, Calendar, MapPin, Wrench, Users, BarChart3, Settings, X } from 'lucide-react'
+import { LayoutDashboard, Calendar, Settings, X } from 'lucide-react'
 import { Avatar } from '@/components/ui/Avatar'
 import { useAuth } from '@/lib/hooks/useAuth'
 
@@ -11,24 +11,26 @@ interface SidebarProps {
   onClose: () => void
 }
 
-const navItems = [
-  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'Reservas', href: '/dashboard/reservations', icon: Calendar },
-  { label: 'Canchas', href: '/dashboard/courts', icon: MapPin },
-  { label: 'Servicios', href: '/dashboard/services', icon: Wrench },
-  { label: 'Miembros', href: '/dashboard/members', icon: Users },
-  { label: 'Reportes', href: '/dashboard/reports', icon: BarChart3 },
-  { label: 'Editar Perfil', href: '/dashboard/profile', icon: Settings },
-]
+function getSlugFromPathname(pathname: string): string | null {
+  const match = pathname.match(/^\/company\/([^/]+)/)
+  return match ? match[1] : null
+}
 
 const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   const pathname = usePathname()
   const { user } = useAuth()
+  const slug = getSlugFromPathname(pathname)
+
+  const navItems = slug ? [
+    { label: 'Dashboard', href: `/company/${slug}/dashboard`, icon: LayoutDashboard },
+    { label: 'Reservas', href: `/company/${slug}/reservation`, icon: Calendar },
+    { label: 'Editar Perfil', href: `/company/${slug}/edit`, icon: Settings },
+  ] : []
 
   const sidebarContent = (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-5">
-        <Link href="/dashboard" className="text-lg font-bold text-emerald-700">
+        <Link href={slug ? `/company/${slug}/dashboard` : '/'} className="text-lg font-bold text-emerald-700">
           Panel
         </Link>
         <button

@@ -4,6 +4,7 @@ import { Suspense, useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Torus, Float } from '@react-three/drei'
 import type { Mesh } from 'three'
+import '@/lib/three-clock-shim'
 
 function RingsScene() {
   const groupRef = useRef<Mesh>(null!)

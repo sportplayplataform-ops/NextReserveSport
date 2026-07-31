@@ -4,6 +4,7 @@ import { Suspense, useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Sphere, MeshDistortMaterial } from '@react-three/drei'
 import type { Mesh } from 'three'
+import '@/lib/three-clock-shim'
 
 function ParticleField() {
   const groupRef = useRef<Mesh>(null!)

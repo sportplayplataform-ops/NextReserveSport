@@ -115,7 +115,15 @@ export default function RegisterCompanyPage() {
         password: form.password,
         name: form.name,
         companyName: form.name,
+        slug: form.slug,
         phone: form.phone,
+        city: form.city,
+        department: form.department,
+        address: form.address,
+        description: form.description,
+        sportTypes: form.sportTypes,
+        lat: form.lat,
+        lng: form.lng,
       })
       router.push(`/company/${form.slug}/dashboard`)
     } catch {

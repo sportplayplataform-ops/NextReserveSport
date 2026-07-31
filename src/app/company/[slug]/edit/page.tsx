@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
+import { useParams } from 'next/navigation'
 import { AuthGuard } from '@/components/layout/AuthGuard'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Card, CardHeader, CardBody } from '@/components/ui/Card'
@@ -61,6 +62,8 @@ const departmentOptions = [
 ]
 
 export default function CompanyEditPage() {
+  const params = useParams()
+  const slug = params?.slug as string
   const toast = useToast()
   const [formData, setFormData] = useState({ ...mockCompany })
 
@@ -70,20 +73,18 @@ export default function CompanyEditPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    if (slug) {
+      const stored = JSON.parse(localStorage.getItem('company_themes') ?? '{}')
+      stored[slug] = formData.theme
+      localStorage.setItem('company_themes', JSON.stringify(stored))
+    }
     toast.success('Cambios guardados exitosamente')
   }
 
   return (
-    <AuthGuard requiredRole="company_admin">
-      <div className="min-h-screen bg-zinc-50 py-8 dark:bg-zinc-900">
-        <div className="mx-auto max-w-3xl px-4">
-          <PageHeader
-            title="Editar Perfil del Club"
-            breadcrumbs={[
-              { label: 'Dashboard', href: '/dashboard' },
-              { label: 'Editar Perfil' },
-            ]}
-          />
+    <AuthGuard requiredRole="company_admin" expectedCompanySlug={slug}>
+      <div className="py-8">
+        <div className="mx-auto  px-6">      
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <Card>
@@ -179,7 +180,7 @@ export default function CompanyEditPage() {
             </Card>
 
             <div className="flex items-center justify-end gap-4">
-              <Link href="/dashboard">
+              <Link href={`/company/${slug}/dashboard`}>
                 <Button type="button" variant="secondary">Cancelar</Button>
               </Link>
               <Button type="submit">Guardar Cambios</Button>

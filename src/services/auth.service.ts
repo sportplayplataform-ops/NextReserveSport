@@ -16,6 +16,7 @@ export interface RegisterCompanyData {
   password: string
   name: string
   companyName?: string
+  slug?: string
   phone?: string
   nit?: string
   businessName?: string
@@ -29,17 +30,17 @@ export interface RegisterCompanyData {
 }
 
 export async function login(email: string, password: string): Promise<{ user: User; token: string }> {
-  const { data } = await apiClient.post('/api/auth/login', { email, password })
+  const { data } = await apiClient.post('/auth/login', { email, password })
   return data
 }
 
 export async function registerPlayer(data: RegisterPlayerData): Promise<{ user: User; token: string }> {
-  const { data: response } = await apiClient.post('/api/auth/register/player', data)
+  const { data: response } = await apiClient.post('/auth/register', { ...data, role: 'player' })
   return response
 }
 
 export async function registerCompany(data: RegisterCompanyData): Promise<{ user: User; token: string }> {
-  const { data: response } = await apiClient.post('/api/auth/register/company', data)
+  const { data: response } = await apiClient.post('/auth/register', { ...data, role: 'company_admin' })
   return response
 }
 
@@ -47,13 +48,15 @@ export function logout(): void {
   if (typeof window !== 'undefined') {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
-    window.location.href = '/login'
+    fetch('/api/auth/logout', { method: 'POST' }).finally(() => {
+      window.location.href = '/login'
+    })
   }
 }
 
 export async function getCurrentUser(): Promise<User | null> {
   try {
-    const { data } = await apiClient.get('/api/auth/me')
+    const { data } = await apiClient.get('/auth/me')
     return data
   } catch {
     return null

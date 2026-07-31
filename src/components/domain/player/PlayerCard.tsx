@@ -17,7 +17,7 @@ const levelColors: Record<string, string> = {
 
 const PlayerCard = ({ player, className }: PlayerCardProps) => (
   <Link
-    href={`/player/${player.id}`}
+    href="/player/profile"
     className={cn(
       'group flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-4 transition-all duration-200 hover:scale-[1.02] hover:shadow-lg dark:border-zinc-700 dark:bg-zinc-800',
       className

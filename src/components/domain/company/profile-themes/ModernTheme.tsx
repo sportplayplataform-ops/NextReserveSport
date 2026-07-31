@@ -15,7 +15,7 @@ interface ModernThemeProps {
 
 function InfoBlock({ label, value }: { label: string; value: string }) {
   return (
-    <div>
+    <div className="flex flex-col items-start gap-1 rounded-2xl border border-zinc-200 bg-zinc-50 px-6 py-4 dark:border-zinc-700 dark:bg-zinc-900">
       <p className="text-xs font-medium uppercase tracking-widest text-zinc-400">{label}</p>
       <p className="mt-1 text-lg font-semibold text-zinc-900 dark:text-white">{value}</p>
     </div>
@@ -33,7 +33,7 @@ export default function ModernTheme({ company }: ModernThemeProps) {
         <div className="absolute inset-0">
           <FloatingGeo className="h-full w-full" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-transparent dark:from-zinc-950/90 dark:via-zinc-950/70" />
+        <div className="absolute inset-0 bg-linear-to-r from-white/90 via-white/70 to-transparent dark:from-zinc-950/90 dark:via-zinc-950/70" />
         <div className={`relative z-10 mx-auto w-full max-w-6xl px-6 md:px-12 transition-all duration-1000 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
           <div className="max-w-xl">
             <div className="mb-6 flex items-center gap-2">
@@ -76,8 +76,8 @@ export default function ModernTheme({ company }: ModernThemeProps) {
         </div>
       </section>
 
-      <div className={`mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-24 transition-all duration-700 delay-300 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-        <div className="mb-20 grid grid-cols-2 gap-6 md:grid-cols-4">
+      <div className={`mx-auto  px-6 py-16 md:px-12 md:py-24 transition-all duration-700 delay-300 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+        <div className="mb-20 grid grid-cols-2 gap-6 md:grid-cols-4 justify-center items-center">
           <InfoBlock label="Teléfono" value={company.phone} />
           <InfoBlock label="Email" value={company.email} />
           <InfoBlock label="Dirección" value={company.address} />

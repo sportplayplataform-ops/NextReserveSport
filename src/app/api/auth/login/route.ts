@@ -11,9 +11,20 @@ export async function POST(request: Request) {
   }
 
   const { password: _, ...userWithoutPassword } = user
+  const token = 'mock-jwt-token-' + user.id
 
-  return NextResponse.json({
+  const response = NextResponse.json({
     user: userWithoutPassword,
-    token: 'mock-jwt-token-' + user.id,
+    token,
   })
+
+  response.cookies.set('session', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 60 * 60 * 24,
+  })
+
+  return response
 }

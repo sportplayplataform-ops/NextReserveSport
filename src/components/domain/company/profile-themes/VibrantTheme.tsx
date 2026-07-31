@@ -37,7 +37,7 @@ export default function VibrantTheme({ company }: VibrantThemeProps) {
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900">
       <section className="relative flex min-h-[80vh] items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900 via-teal-800 to-zinc-900" />
+        <div className="absolute inset-0 bg-linear-to-br from-emerald-900 via-teal-800 to-zinc-900" />
         <div className="absolute inset-0 opacity-30">
           <div className="h-full w-full" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
         </div>
@@ -97,7 +97,7 @@ export default function VibrantTheme({ company }: VibrantThemeProps) {
         </div>
       </section>
 
-      <div className={`mx-auto max-w-6xl px-4 py-16 md:px-8 transition-all duration-700 delay-300 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+      <div className={`mx-auto w-full px-4 py-16 md:px-8 transition-all duration-700 delay-300 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
         <div className="mb-16 grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-white to-emerald-50 p-6 dark:border-emerald-800 dark:from-zinc-800 dark:to-emerald-950/20">
             <Trophy className="mb-3 h-8 w-8 text-emerald-500" />

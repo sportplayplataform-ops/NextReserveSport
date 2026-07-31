@@ -19,21 +19,21 @@ export interface DashboardData {
 }
 
 export async function getCompanies(params?: { sport?: string; city?: string }): Promise<Company[]> {
-  const { data } = await apiClient.get('/api/companies', { params })
+  const { data } = await apiClient.get('/companies', { params })
   return data
 }
 
 export async function getCompanyBySlug(slug: string): Promise<Company> {
-  const { data } = await apiClient.get(`/api/companies/${slug}`)
+  const { data } = await apiClient.get(`/companies/${slug}`)
   return data
 }
 
 export async function getCompanyDashboard(slug: string): Promise<DashboardData> {
-  const { data } = await apiClient.get(`/api/companies/${slug}/dashboard`)
+  const { data } = await apiClient.get(`/companies/${slug}/dashboard`)
   return data
 }
 
 export async function searchCompaniesByLocation(lat: number, lng: number, radius?: number): Promise<Company[]> {
-  const { data } = await apiClient.get('/api/companies/search/location', { params: { lat, lng, radius } })
+  const { data } = await apiClient.get('/companies/search/location', { params: { lat, lng, radius } })
   return data
 }
